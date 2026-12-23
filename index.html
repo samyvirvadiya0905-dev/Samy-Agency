@@ -7,523 +7,611 @@
 <title>Samy Agency</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f4f2;color:#222}
-header{background:#176b45;color:white;text-align:center;padding:18px}
-nav{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
-button{border:0;padding:11px 14px;border-radius:7px;background:#176b45;color:white;font-weight:bold;cursor:pointer;margin:3px}
-.orange{background:#e67e22}.danger{background:#c62828}.secondary{background:#555}
-.container{max-width:1100px;margin:auto;padding:14px}
-.panel,.card{background:white;padding:13px;border-radius:10px;margin:10px 0;box-shadow:0 2px 8px #0001}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
-.card img{width:100%;height:145px;object-fit:cover;border-radius:7px}
-.card h3{margin:8px 0}
-input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccc;border-radius:7px}
-label{font-weight:bold}
-.price-list{font-size:13px;line-height:1.8;margin:8px 0}
-.card button{margin-top:5px}
-.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-.qty{display:flex;align-items:center;gap:8px;justify-content:center;margin:10px 0}
-.qty button{padding:8px 14px;font-size:18px}
-.qty-number{font-size:19px;font-weight:bold}
-.info{text-align:center;background:#f0f7f2;padding:8px;border-radius:7px;font-size:14px;line-height:1.8}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f3;color:#222}
+header{background:#176b45;color:white;padding:18px;text-align:center}
+header h1{margin:0}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:white}
+button{border:0;border-radius:7px;padding:10px 14px;background:#176b45;color:white;cursor:pointer}
+button.secondary{background:#555}
+button.danger{background:#c62828}
+button:disabled{opacity:.5}
+.container{max-width:1100px;margin:auto;padding:15px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #ccc;border-radius:7px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px}
+.card{background:white;border-radius:10px;padding:12px;box-shadow:0 2px 7px #0001}
+.card img{width:100%;height:135px;object-fit:contain;background:#f5f5f5;border-radius:7px}
+.card h3{margin:9px 0}
+.price{color:#176b45;font-weight:bold}
+.qty{display:flex;align-items:center;gap:10px;margin:8px 0}
+.qty button{padding:7px 12px}
+.qty span{font-weight:bold}
+.panel{background:white;padding:15px;border-radius:10px;margin:12px 0}
 .hidden{display:none}
-.cart-item{background:#f5f5f5;padding:12px;margin:10px 0;border-radius:8px}
-.total{font-size:22px;color:#176b45;font-weight:bold}
-.small{font-size:12px;color:#666}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.cart-item{border-bottom:1px solid #ddd;padding:12px 0}
+.small{font-size:13px;color:#666}
+.total{font-size:19px;font-weight:bold;color:#176b45}
 footer{text-align:center;padding:20px;color:#777}
-@media(max-width:450px){.toolbar{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
 <h1>Samy Agency</h1>
-<p>Your Trusted Shopping Store</p>
-<nav>
-<button onclick="showHome()">Home</button>
-<button onclick="showCart()">View Cart 🛒 (<span id="cartCount">0</span>)</button>
-<button onclick="showAdmin()">Admin</button>
-</nav>
+<p>Your Online Masala Store</p>
 </header>
 
-<div class="container">
+<nav>
+<button onclick="showPage('shop')">Home / Shop</button>
+<button onclick="showPage('cart')">My Cart (<span id="cartCount">0</span>)</button>
+<button onclick="showPage('admin')">Admin</button>
+</nav>
 
-<section id="homeSection">
+<main class="container">
+
+<section id="shopPage">
 <h2>Our Products</h2>
-<div class="toolbar">
 <input id="searchBox" placeholder="Search products..." oninput="renderProducts()">
 <select id="categoryFilter" onchange="renderProducts()">
 <option value="">All Categories</option>
 </select>
-</div>
 <div id="productList" class="products"></div>
 </section>
 
-<section id="cartSection" class="hidden">
+<section id="cartPage" class="hidden">
+<h2>Shopping Cart</h2>
+<div id="cartList" class="panel"></div>
 <div class="panel">
-<h2>Your Shopping Cart</h2>
-<div id="cartItems"></div>
-<p class="total">Total: ₹<span id="cartTotal">0</span></p>
-<button class="secondary" onclick="showHome()">Continue Shopping</button>
-</div>
-
-<div class="panel">
-<h2>Customer Details</h2>
+<h3>Customer Details</h3>
 <label>Customer Name</label>
 <input id="customerName" placeholder="Enter your name">
 <label>Mobile Number</label>
-<input id="customerPhone" type="tel" placeholder="Enter mobile number">
+<input id="customerPhone" placeholder="Enter mobile number" inputmode="numeric">
 <label>Delivery Address</label>
-<textarea id="customerAddress" placeholder="Enter full address"></textarea>
-<label>Order Notes</label>
-<textarea id="orderNotes" placeholder="Optional"></textarea>
-<button style="width:100%" onclick="placeOrder()">Place Order on WhatsApp</button>
+<textarea id="customerAddress" placeholder="Enter delivery address"></textarea>
+<label>Order Notes (Optional)</label>
+<textarea id="customerNotes" placeholder="Any special instructions"></textarea>
+<p class="total" id="cartTotal">Total: ₹0</p>
+<button onclick="placeOrder()">Place Order on WhatsApp</button>
 </div>
 </section>
 
-<section id="adminSection" class="hidden">
+<section id="adminPage" class="hidden">
+<h2>Admin Panel</h2>
 <div id="loginPanel" class="panel">
-<h2>Admin Login</h2>
-<input id="adminPassword" type="password" placeholder="Enter password">
+<h3>Admin Login</h3>
+<input id="adminPassword" type="password" placeholder="Enter admin password">
 <button onclick="adminLogin()">Login</button>
+<p class="small">Demo password: 1234</p>
 </div>
 
-<div id="adminPanel" class="hidden">
+<div id="adminArea" class="hidden">
 <div class="panel">
-<h2>Shop Settings</h2>
+<h3>Shop Settings</h3>
 <label>WhatsApp Number (with country code)</label>
-<input id="whatsappNumber" placeholder="919876543210">
-<button onclick="saveSettings()">Save Settings</button>
+<input id="whatsappNumber" placeholder="Example: 919876543210">
+<button onclick="saveWhatsApp()">Save WhatsApp Number</button>
 </div>
 
 <div class="panel">
-<h2 id="formTitle">Add New Product</h2>
+<h3 id="formTitle">Add New Product</h3>
 <input type="hidden" id="editId">
-
 <label>Product Name</label>
-<input id="productName" placeholder="Kashmiri Marchu">
-
+<input id="productName" placeholder="Example: Kashmiri Marchu">
 <label>Category</label>
-<input id="productCategory" placeholder="Masala">
-
-<h3>Product Prices (₹)</h3>
-<label>50g</label><input type="number" id="p50" placeholder="25">
-<label>100g</label><input type="number" id="p100" placeholder="100">
-p125: Number(document.getElementById("p125").value) || 0,id=""
-<label>250g</label><input type="number" id="p250" placeholder="245">
-<label>500g</label><input type="number" id="p500" placeholder="480">
-<label>1kg</label><input type="number" id="p1kg" placeholder="480">
-<label>Per Piece</label><input type="number" id="piece" placeholder="Optional">
-
+<input id="productCategory" placeholder="Example: Masala">
 <label>Product Photo</label>
-<input type="file" id="productImage" accept="image/*">
+<input id="productImage" type="file" accept="image/*">
 <p class="small">Choose a photo from your phone gallery.</p>
+<div id="photoPreview"></div>
+
+<h4>Product Prices (₹)</h4>
+<div class="row">
+<div><label>50g</label><input id="p50" type="number" min="0" placeholder="Price"></div>
+<div><label>100g</label><input id="p100" type="number" min="0" placeholder="Price"></div>
+<div><label>125g</label><input id="p125" type="number" min="0" placeholder="Price"></div>
+</div>
+<div class="row">
+<div><label>250g</label><input id="p250" type="number" min="0" placeholder="Price"></div>
+<div><label>500g</label><input id="p500" type="number" min="0" placeholder="Price"></div>
+<div><label>1kg</label><input id="p1kg" type="number" min="0" placeholder="Price"></div>
+</div>
+<label>Per Piece Price (Optional)</label>
+<input id="piece" type="number" min="0" placeholder="Price per piece">
 
 <button onclick="saveProduct()">Save Product</button>
-<button class="secondary" onclick="resetForm()">Clear Form</button>
+<button class="secondary" onclick="clearForm()">Clear Form</button>
 </div>
 
 <div class="panel">
-<h2>Manage Products</h2>
+<h3>Manage Products</h3>
 <div id="adminProductList"></div>
 </div>
 <button class="danger" onclick="adminLogout()">Logout</button>
 </div>
 </section>
-</div>
+</main>
 
-<footer>© Samy Agency</footer>
+<footer>Samy Agency © 2026</footer>
 
 <script>
-const DB_NAME="SamyAgencyDB";
-const STORE="products";
-let db,products=[];
-let cart=JSON.parse(localStorage.getItem("samyCart")||"[]");
-let whatsapp=localStorage.getItem("samyWhatsApp")||"";
-let quantities={};
-
-const labels={
- p50:"50g",p100:"100g",p250:"250g",
- p500:"500g",p1kg:"1kg",piece:"Piece"
-};
-
-const defaultPrices={
- p50:25,p100:100,p250:245,p500:480,p1kg:480,piece:""
-};
+const DB_NAME = "SamyAgencyDB";
+const STORE_NAME = "products";
+let db;
+let products = [];
+let cart = JSON.parse(localStorage.getItem("samyCart") || "[]");
+let currentImage = "";
 
 function openDatabase(){
- return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB_NAME,1);
-  req.onupgradeneeded=e=>{
-   if(!e.target.result.objectStoreNames.contains(STORE))
-    e.target.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
+  const request = indexedDB.open(DB_NAME, 1);
+
+  request.onupgradeneeded = function(event){
+    const database = event.target.result;
+    if(!database.objectStoreNames.contains(STORE_NAME)){
+      database.createObjectStore(STORE_NAME,{keyPath:"id",autoIncrement:true});
+    }
   };
-  req.onsuccess=e=>{db=e.target.result;resolve()};
-  req.onerror=()=>reject(req.error);
- });
+
+  request.onsuccess = function(event){
+    db = event.target.result;
+    loadProducts();
+  };
+
+  request.onerror = function(){
+    alert("Database could not be opened.");
+  };
 }
 
-function getAllProducts(){
- return new Promise((resolve,reject)=>{
-  const req=db.transaction(STORE,"readonly").objectStore(STORE).getAll();
-  req.onsuccess=()=>resolve(req.result||[]);
-  req.onerror=()=>reject(req.error);
- });
+function loadProducts(){
+  const tx = db.transaction(STORE_NAME,"readonly");
+  const request = tx.objectStore(STORE_NAME).getAll();
+
+  request.onsuccess = function(){
+    products = request.result || [];
+    renderProducts();
+    renderAdminProducts();
+    updateCartCount();
+  };
 }
 
-function saveToDB(p){
- return new Promise((resolve,reject)=>{
-  const store=db.transaction(STORE,"readwrite").objectStore(STORE);
-  const req=p.id?store.put(p):store.add(p);
-  req.onsuccess=()=>resolve();
-  req.onerror=()=>reject(req.error);
- });
+function showPage(page){
+  ["shop","cart","admin"].forEach(name=>{
+    document.getElementById(name+"Page").classList.toggle("hidden",name!==page);
+  });
+  if(page==="cart") renderCart();
+  if(page==="admin") renderAdminProducts();
 }
 
-function deleteFromDB(id){
- return new Promise((resolve,reject)=>{
-  const req=db.transaction(STORE,"readwrite").objectStore(STORE).delete(id);
-  req.onsuccess=()=>resolve();
-  req.onerror=()=>reject(req.error);
- });
+function money(value){
+  return "₹" + Number(value || 0).toFixed(2);
 }
 
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-async function loadProducts(){
- products=await getAllProducts();
- products.forEach(p=>{
-  if(quantities[p.id]===undefined)quantities[p.id]=1;
- });
- renderProducts();
- renderAdminProducts();
- updateCartCount();
-}
-
-function availablePrices(p){
- return Object.keys(labels).filter(k=>{
-  const v=p.prices?.[k];
-  return v!==""&&v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>0;
- }).map(k=>({key:k,label:labels[k],price:Number(p.prices[k])}));
-}
-
-function updateCategories(){
- const el=document.getElementById("categoryFilter");
- const old=el.value;
- const categories=[...new Set(products.map(p=>p.category).filter(Boolean))];
- el.innerHTML='<option value="">All Categories</option>'+
- categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
- if(categories.includes(old))el.value=old;
+function availablePrices(product){
+  const prices = product.prices || {};
+  return [
+    ["50g","p50"],["100g","p100"],["125g","p125"],
+    ["250g","p250"],["500g","p500"],["1kg","p1kg"],
+    ["1 Piece","piece"]
+  ].filter(item=>prices[item[1]]!==undefined && prices[item[1]]!=="" && Number(prices[item[1]])>=0);
 }
 
 function renderProducts(){
- const search=document.getElementById("searchBox").value.toLowerCase();
- const category=document.getElementById("categoryFilter").value;
- updateCategories();
+  const search = document.getElementById("searchBox").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+  const list = document.getElementById("productList");
 
- const filtered=products.filter(p=>
-  p.name.toLowerCase().includes(search)&&(!category||p.category===category)
- );
- const box=document.getElementById("productList");
+  const categories = [...new Set(products.map(p=>p.category).filter(Boolean))];
+  const filter = document.getElementById("categoryFilter");
+  const oldCategory = filter.value;
+  filter.innerHTML = '<option value="">All Categories</option>';
+  categories.forEach(c=>{
+    const option=document.createElement("option");
+    option.value=c;
+    option.textContent=c;
+    filter.appendChild(option);
+  });
+  filter.value=categories.includes(oldCategory)?oldCategory:"";
 
- if(!filtered.length){box.innerHTML="<p>No products found.</p>";return}
+  const filtered = products.filter(p=>
+    (p.name || "").toLowerCase().includes(search) &&
+    (!filter.value || p.category===filter.value)
+  );
 
- box.innerHTML=filtered.map(p=>{
-  const prices=availablePrices(p);
-  const q=quantities[p.id]||1;
-  const priceHTML=prices.length?
-   prices.map(x=>`${x.label}: ₹${x.price}`).join("<br>"):"Price not available";
+  list.innerHTML="";
+  if(!filtered.length){
+    list.innerHTML="<p>No products found.</p>";
+    return;
+  }
 
-  const options=prices.map(x=>
-   `<option value="${x.key}">${x.label} - ₹${x.price}</option>`
-  ).join("");
+  filtered.forEach(p=>{
+    const card=document.createElement("div");
+    card.className="card";
 
-  return `<div class="card">
-   ${p.image?`<img src="${p.image}" alt="${esc(p.name)}">`:
-   `<div style="height:145px;background:#eee;display:grid;place-items:center">No Photo</div>`}
-   <h3>${esc(p.name)}</h3>
-   <div class="small">${esc(p.category||"")}</div>
-   <div class="price-list">${priceHTML}</div>
+    const img=document.createElement("img");
+    img.alt=p.name;
+    if(p.image) img.src=p.image;
+    else img.alt="No photo available";
 
-   ${prices.length?`
-   <label>Select Weight</label>
-   <select id="unit-${p.id}" onchange="updateProductInfo(${p.id})">${options}</select>
+    const heading=document.createElement("h3");
+    heading.textContent=p.name;
 
-   <label>Quantity</label>
-   <div class="qty">
-    <button class="danger" onclick="changeProductQty(${p.id},-1)">−</button>
-    <span class="qty-number" id="qty-${p.id}">${q}</span>
-    <button onclick="changeProductQty(${p.id},1)">+</button>
-   </div>
+    const categoryText=document.createElement("p");
+    categoryText.className="small";
+    categoryText.textContent=p.category || "";
 
-   <div class="info" id="info-${p.id}">
-    ${getInfo(p,prices[0],q)}
-   </div>
+    const priceSelect=document.createElement("select");
+    const prices=availablePrices(p);
+    priceSelect.innerHTML='<option value="">Select weight / unit</option>';
+    prices.forEach(([label,key])=>{
+      const option=document.createElement("option");
+      option.value=key;
+      option.textContent=label+" - "+money(p.prices[key]);
+      priceSelect.appendChild(option);
+    });
 
-   <button onclick="addToCart(${p.id})">Add to Cart</button>
-   <button class="orange" onclick="buyNow(${p.id})">Buy Now</button>
-   `:""}
-  </div>`;
- }).join("");
+    const qty=document.createElement("div");
+    qty.className="qty";
+    const minus=document.createElement("button");
+    minus.textContent="−";
+    minus.className="secondary";
+    const count=document.createElement("span");
+    count.textContent="1";
+    const plus=document.createElement("button");
+    plus.textContent="+";
+    plus.className="secondary";
+    let amount=1;
+    minus.onclick=()=>{amount=Math.max(1,amount-1);count.textContent=amount;};
+    plus.onclick=()=>{amount++;count.textContent=amount;};
+
+    qty.append(minus,count,plus);
+
+    const add=document.createElement("button");
+    add.textContent="Add to Cart";
+    add.onclick=()=>{
+      if(!priceSelect.value){
+        alert("Please select a weight or unit.");
+        return;
+      }
+      addToCart(p.id,priceSelect.value,amount);
+    };
+
+    card.append(img,heading,categoryText,priceSelect,qty,add);
+    list.appendChild(card);
+  });
 }
 
-function getInfo(p,option,q){
- if(!option)return "";
- if(option.key==="piece"){
-  return `Selected: ${q} Pieces<br>Total Price: ₹${option.price*q}`;
- }
- const weight=Number(option.label.replace("g","").replace("kg","000"))*q;
- const displayWeight=weight>=1000?(weight/1000)+"kg":weight+"g";
- return `Selected: ${q} × ${option.label}<br>Total Weight: ${displayWeight}<br>Total Price: ₹${option.price*q}`;
-}
-
-function updateProductInfo(id){
- const p=products.find(x=>x.id===id);
- const key=document.getElementById("unit-"+id).value;
- const option=availablePrices(p).find(x=>x.key===key);
- document.getElementById("info-"+id).innerHTML=getInfo(p,option,quantities[id]||1);
-}
-
-function changeProductQty(id,change){
- quantities[id]=Math.max(1,(quantities[id]||1)+change);
- document.getElementById("qty-"+id).textContent=quantities[id];
- updateProductInfo(id);
+function addToCart(id,key,quantity){
+  const product=products.find(p=>p.id===id);
+  if(!product) return;
+  const existing=cart.find(item=>item.id===id && item.key===key);
+  if(existing) existing.quantity+=quantity;
+  else cart.push({id,key,quantity});
+  saveCart();
+  alert("Product added to cart!");
 }
 
 function saveCart(){
- localStorage.setItem("samyCart",JSON.stringify(cart));
- updateCartCount();
+  localStorage.setItem("samyCart",JSON.stringify(cart));
+  updateCartCount();
+  renderCart();
 }
 
 function updateCartCount(){
- document.getElementById("cartCount").textContent=
- cart.reduce((s,x)=>s+x.qty,0);
+  document.getElementById("cartCount").textContent=
+    cart.reduce((sum,item)=>sum+item.quantity,0);
 }
 
-function addToCart(id){
- const p=products.find(x=>x.id===id);
- const key=document.getElementById("unit-"+id).value;
- const option=availablePrices(p).find(x=>x.key===key);
- const qty=quantities[id]||1;
- if(!option)return;
-
- const old=cart.find(x=>x.id===id&&x.unitKey===key);
- if(old)old.qty+=qty;
- else cart.push({
-  id:p.id,name:p.name,unit:option.label,
-  unitKey:key,price:option.price,qty:qty
- });
- saveCart();
- alert("Product added to cart!");
-}
-
-function buyNow(id){
- addToCart(id);
- showCart();
-}
-
-function changeCartQty(i,n){
- cart[i].qty+=n;
- if(cart[i].qty<=0)cart.splice(i,1);
- saveCart();renderCart();
-}
-
-function removeCartItem(i){
- cart.splice(i,1);
- saveCart();renderCart();
+function getCartTotal(){
+  return cart.reduce((sum,item)=>{
+    const p=products.find(x=>x.id===item.id);
+    return sum+(p?Number(p.prices[item.key]||0)*item.quantity:0);
+  },0);
 }
 
 function renderCart(){
- const box=document.getElementById("cartItems");
- if(!cart.length)box.innerHTML="<p>Your cart is empty.</p>";
- else box.innerHTML=cart.map((x,i)=>{
-  const weight=x.unit==="Piece"?"Pieces":
-   (Number(x.unit.replace("g","").replace("kg","000"))*x.qty>=1000?
-    Number(x.unit.replace("g","").replace("kg","000"))*x.qty/1000+"kg":
-    Number(x.unit.replace("g","").replace("kg","000"))*x.qty+"g");
-  return `<div class="cart-item">
-   <b>${esc(x.name)}</b>
-   <p>${esc(x.unit)} - ₹${x.price}</p>
-   <div class="qty">
-    <button class="danger" onclick="changeCartQty(${i},-1)">−</button>
-    <b>${x.qty}</b>
-    <button onclick="changeCartQty(${i},1)">+</button>
-    <button class="danger" onclick="removeCartItem(${i})">Remove</button>
-   </div>
-   <p>Selected: ${x.qty} ${x.unit} | Total: ${weight}</p>
-   <b>Subtotal: ₹${x.price*x.qty}</b>
-  </div>`;
- }).join("");
+  const list=document.getElementById("cartList");
+  list.innerHTML="";
+  let validCart=cart.filter(item=>products.some(p=>p.id===item.id));
+  if(validCart.length!==cart.length){
+    cart=validCart;
+    localStorage.setItem("samyCart",JSON.stringify(cart));
+  }
 
- document.getElementById("cartTotal").textContent=
- cart.reduce((s,x)=>s+x.price*x.qty,0);
+  if(!cart.length){
+    list.textContent="Your cart is empty.";
+  }
+
+  cart.forEach(item=>{
+    const p=products.find(x=>x.id===item.id);
+    if(!p)return;
+    const label=availablePrices(p).find(x=>x[1]===item.key);
+    const unit=label?label[0]:item.key;
+    const price=Number(p.prices[item.key]||0);
+
+    const div=document.createElement("div");
+    div.className="cart-item";
+
+    const title=document.createElement("strong");
+    title.textContent=p.name+" - "+unit;
+
+    const info=document.createElement("p");
+    info.textContent=money(price)+" each | Total: "+money(price*item.quantity);
+
+    const controls=document.createElement("div");
+    controls.className="qty";
+
+    const minus=document.createElement("button");
+    minus.textContent="−";
+    minus.className="secondary";
+    minus.onclick=()=>changeCart(item.id,item.key,-1);
+
+    const count=document.createElement("span");
+    count.textContent=item.quantity;
+
+    const plus=document.createElement("button");
+    plus.textContent="+";
+    plus.className="secondary";
+    plus.onclick=()=>changeCart(item.id,item.key,1);
+
+    const remove=document.createElement("button");
+    remove.textContent="Remove";
+    remove.className="danger";
+    remove.onclick=()=>removeCartItem(item.id,item.key);
+
+    controls.append(minus,count,plus,remove);
+    div.append(title,info,controls);
+    list.appendChild(div);
+  });
+
+  document.getElementById("cartTotal").textContent="Total: "+money(getCartTotal());
+}
+
+function changeCart(id,key,change){
+  const item=cart.find(x=>x.id===id && x.key===key);
+  if(!item)return;
+  item.quantity+=change;
+  if(item.quantity<=0) cart=cart.filter(x=>x!==item);
+  saveCart();
+}
+
+function removeCartItem(id,key){
+  cart=cart.filter(x=>!(x.id===id && x.key===key));
+  saveCart();
+}
+
+function adminLogin(){
+  if(document.getElementById("adminPassword").value==="1234"){
+    document.getElementById("loginPanel").classList.add("hidden");
+    document.getElementById("adminArea").classList.remove("hidden");
+    document.getElementById("whatsappNumber").value=
+      localStorage.getItem("samyWhatsApp")||"";
+    renderAdminProducts();
+  }else{
+    alert("Incorrect password.");
+  }
+}
+
+function adminLogout(){
+  document.getElementById("adminArea").classList.add("hidden");
+  document.getElementById("loginPanel").classList.remove("hidden");
+  document.getElementById("adminPassword").value="";
+}
+
+function saveWhatsApp(){
+  const number=document.getElementById("whatsappNumber").value.replace(/\D/g,"");
+  if(number.length<10){
+    alert("Please enter a valid WhatsApp number with country code.");
+    return;
+  }
+  localStorage.setItem("samyWhatsApp",number);
+  alert("WhatsApp number saved.");
+}
+
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const canvas=document.createElement("canvas");
+        const scale=Math.min(1,1200/Math.max(img.width,img.height));
+        canvas.width=Math.round(img.width*scale);
+        canvas.height=Math.round(img.height*scale);
+        const ctx=canvas.getContext("2d");
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.75));
+      };
+      img.onerror=reject;
+      img.src=reader.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById("productImage").addEventListener("change",async function(){
+  const file=this.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){
+    alert("Please choose an image.");
+    this.value="";
+    return;
+  }
+  try{
+    currentImage=await compressImage(file);
+    document.getElementById("photoPreview").innerHTML=
+      '<img src="'+currentImage+'" style="width:110px;height:110px;object-fit:contain">';
+  }catch(error){
+    alert("Could not load this photo.");
+  }
+});
+
+function clearForm(){
+  ["editId","productName","productCategory","p50","p100","p125","p250","p500","p1kg","piece"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+  document.getElementById("productImage").value="";
+  document.getElementById("photoPreview").innerHTML="";
+  currentImage="";
+  document.getElementById("formTitle").textContent="Add New Product";
+}
+
+async function saveProduct(){
+  const name=document.getElementById("productName").value.trim();
+  const category=document.getElementById("productCategory").value.trim();
+  if(!name){
+    alert("Please enter product name.");
+    return;
+  }
+
+  const oldId=document.getElementById("editId").value;
+  const oldProduct=oldId?products.find(p=>p.id===Number(oldId)):null;
+
+  const prices={};
+  ["p50","p100","p125","p250","p500","p1kg","piece"].forEach(key=>{
+    const value=document.getElementById(key).value;
+    if(value!=="") prices[key]=Number(value);
+  });
+
+  const product={
+    name,
+    category,
+    prices,
+    image:currentImage || (oldProduct?oldProduct.image:"")
+  };
+
+  const tx=db.transaction(STORE_NAME,"readwrite");
+  const store=tx.objectStore(STORE_NAME);
+
+  if(oldProduct){
+    product.id=oldProduct.id;
+    store.put(product);
+  }else{
+    store.add(product);
+  }
+
+  tx.oncomplete=()=>{
+    clearForm();
+    loadProducts();
+    alert("Product saved successfully.");
+  };
+  tx.onerror=()=>alert("Could not save product.");
+}
+
+function renderAdminProducts(){
+  const list=document.getElementById("adminProductList");
+  if(!list)return;
+  list.innerHTML="";
+
+  if(!products.length){
+    list.textContent="No products added yet.";
+    return;
+  }
+
+  products.forEach(p=>{
+    const div=document.createElement("div");
+    div.className="cart-item";
+
+    const name=document.createElement("strong");
+    name.textContent=p.name;
+
+    const price=document.createElement("p");
+    price.className="small";
+    price.textContent=availablePrices(p).map(([label,key])=>
+      label+": "+money(p.prices[key])
+    ).join(" | ") || "No prices added";
+
+    const edit=document.createElement("button");
+    edit.textContent="Edit";
+    edit.onclick=()=>editProduct(p.id);
+
+    const del=document.createElement("button");
+    del.textContent="Delete";
+    del.className="danger";
+    del.onclick=()=>deleteProduct(p.id);
+
+    div.append(name,price,edit,del);
+    list.appendChild(div);
+  });
+}
+
+function editProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  document.getElementById("editId").value=p.id;
+  document.getElementById("productName").value=p.name||"";
+  document.getElementById("productCategory").value=p.category||"";
+  ["p50","p100","p125","p250","p500","p1kg","piece"].forEach(key=>{
+    document.getElementById(key).value=p.prices?.[key]??"";
+  });
+  currentImage=p.image||"";
+  document.getElementById("photoPreview").innerHTML=currentImage?
+    '<img src="'+currentImage+'" style="width:110px;height:110px;object-fit:contain">':"";
+  document.getElementById("formTitle").textContent="Edit Product";
+  showPage("admin");
+  window.scrollTo(0,0);
+}
+
+function deleteProduct(id){
+  if(!confirm("Delete this product?"))return;
+  const tx=db.transaction(STORE_NAME,"readwrite");
+  tx.objectStore(STORE_NAME).delete(id);
+  tx.oncomplete=()=>{
+    cart=cart.filter(item=>item.id!==id);
+    saveCart();
+    loadProducts();
+  };
 }
 
 function placeOrder(){
- if(!cart.length){alert("Your cart is empty!");return}
- const name=document.getElementById("customerName").value.trim();
- const phone=document.getElementById("customerPhone").value.trim();
- const address=document.getElementById("customerAddress").value.trim();
- const notes=document.getElementById("orderNotes").value.trim();
- if(!name||!phone||!address){alert("Please enter your details.");return}
- const number=whatsapp.replace(/\D/g,"");
- if(!number){alert("Please set WhatsApp number in Admin Settings.");return}
-
- let message="NEW ORDER - SAMY AGENCY\n\n";
- message+="Customer: "+name+"\nMobile: "+phone+"\nAddress: "+address+"\n\nORDER ITEMS:\n";
-
- cart.forEach(x=>{
-  message+=x.name+" - "+x.unit+" x "+x.qty+
-   " = Rs. "+(x.price*x.qty)+"\n";
- });
-
- message+="\nTOTAL: Rs. "+cart.reduce((s,x)=>s+x.price*x.qty,0);
- if(notes)message+="\nNotes: "+notes;
-
- window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank");
-}
-
-function hideSections(){
- ["homeSection","cartSection","adminSection"].forEach(id=>
-  document.getElementById(id).classList.add("hidden")
- );
-}
-function showHome(){
- hideSections();
- document.getElementById("homeSection").classList.remove("hidden");
- renderProducts();
-}
-function showCart(){
- hideSections();
- document.getElementById("cartSection").classList.remove("hidden");
- renderCart();
-}
-function showAdmin(){
- hideSections();
- document.getElementById("adminSection").classList.remove("hidden");
- document.getElementById("loginPanel").classList.remove("hidden");
- document.getElementById("adminPanel").classList.add("hidden");
-}
-function adminLogin(){
- if(document.getElementById("adminPassword").value==="1234"){
-  document.getElementById("loginPanel").classList.add("hidden");
-  document.getElementById("adminPanel").classList.remove("hidden");
-  document.getElementById("whatsappNumber").value=whatsapp;
-  renderAdminProducts();
- }else alert("Incorrect password!");
-}
-function adminLogout(){
- document.getElementById("adminPanel").classList.add("hidden");
- document.getElementById("loginPanel").classList.remove("hidden");
- document.getElementById("adminPassword").value="";
- showHome();
-}
-function saveSettings(){
- whatsapp=document.getElementById("whatsappNumber").value.trim();
- localStorage.setItem("samyWhatsApp",whatsapp);
- alert("Settings saved!");
-}
-function resetForm(){
- document.getElementById("editId").value="";
- document.getElementById("productName").value="";
- document.getElementById("productCategory").value="";
- document.getElementById("productImage").value="";
- document.getElementById("formTitle").textContent="Add New Product";
- Object.keys(defaultPrices).forEach(k=>document.getElementById(k).value=defaultPrices[k]);
-}
-function compressImage(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>{
-   const img=new Image();
-   img.onload=()=>{
-    const scale=Math.min(1,1200/Math.max(img.width,img.height));
-    const w=Math.round(img.width*scale),h=Math.round(img.height*scale);
-    const canvas=document.createElement("canvas");
-    canvas.width=w;canvas.height=h;
-    canvas.getContext("2d").drawImage(img,0,0,w,h);
-    resolve(canvas.toDataURL("image/jpeg",0.75));
-   };
-   img.onerror=reject;img.src=reader.result;
-  };
-  reader.onerror=reject;reader.readAsDataURL(file);
- });
-}
-async function saveProduct(){
- const name=document.getElementById("productName").value.trim();
- const category=document.getElementById("productCategory").value.trim();
- if(!name){alert("Please enter product name.");return}
-
- const editId=document.getElementById("editId").value;
- const old=editId?products.find(p=>p.id===Number(editId)):null;
- const prices={};
- Object.keys(defaultPrices).forEach(k=>{
-  const v=document.getElementById(k).value;
-  prices[k]=v===""?"":Number(v);
- });
- let image=old?.image||"";
- const file=document.getElementById("productImage").files[0];
-
- try{
-  if(file){
-   if(file.size>10*1024*1024){alert("Choose image under 10MB.");return}
-   image=await compressImage(file);
+  if(!cart.length){
+    alert("Your cart is empty.");
+    return;
   }
-  const p={name,category,prices,image};
-  if(old)p.id=old.id;
-  await saveToDB(p);
-  resetForm();
-  await loadProducts();
-  alert("Product saved successfully!");
- }catch(e){
-  console.error(e);
-  alert("Could not save product.");
- }
+  const name=document.getElementById("customerName").value.trim();
+  const phone=document.getElementById("customerPhone").value.trim();
+  const address=document.getElementById("customerAddress").value.trim();
+  const notes=document.getElementById("customerNotes").value.trim();
+
+  if(!name||!phone||!address){
+    alert("Please enter your name, mobile number and address.");
+    return;
+  }
+
+  const number=localStorage.getItem("samyWhatsApp");
+  if(!number){
+    alert("Shop WhatsApp number has not been set by admin.");
+    return;
+  }
+
+  let message="*NEW ORDER - SAMY AGENCY*%0A";
+  message+="Customer: "+encodeURIComponent(name)+"%0A";
+  message+="Mobile: "+encodeURIComponent(phone)+"%0A";
+  message+="Address: "+encodeURIComponent(address)+"%0A%0A";
+  message+="*ORDER ITEMS*%0A";
+
+  cart.forEach(item=>{
+    const p=products.find(x=>x.id===item.id);
+    if(!p)return;
+    const label=availablePrices(p).find(x=>x[1]===item.key);
+    const unit=label?label[0]:item.key;
+    const price=Number(p.prices[item.key]||0);
+    message+=encodeURIComponent(p.name+" - "+unit+
+      " x "+item.quantity+" = "+money(price*item.quantity))+"%0A";
+  });
+
+  message+="%0A*TOTAL: "+encodeURIComponent(money(getCartTotal()))+"*";
+  if(notes) message+="%0ANotes: "+encodeURIComponent(notes);
+
+  const url="https://wa.me/"+number+"?text="+message;
+  window.open(url,"_blank");
 }
-function renderAdminProducts(){
- const box=document.getElementById("adminProductList");
- if(!box)return;
- if(!products.length){box.innerHTML="<p>No products added yet.</p>";return}
- box.innerHTML=products.map(p=>`
-  <div class="cart-item">
-   <b>${esc(p.name)}</b> - ${esc(p.category||"")}
-   <br>
-   <button onclick="editProduct(${p.id})">Edit</button>
-   <button class="danger" onclick="deleteProduct(${p.id})">Delete</button>
-  </div>`).join("");
-}
-function editProduct(id){
- const p=products.find(x=>x.id===id);
- if(!p)return;
- document.getElementById("editId").value=p.id;
- document.getElementById("productName").value=p.name;
- document.getElementById("productCategory").value=p.category||"";
- Object.keys(defaultPrices).forEach(k=>document.getElementById(k).value=p.prices?.[k]??"");
- document.getElementById("productImage").value="";
- document.getElementById("formTitle").textContent="Edit Product";
- window.scrollTo({top:0,behavior:"smooth"});
-}
-async function deleteProduct(id){
- if(!confirm("Delete this product?"))return;
- await deleteFromDB(id);
- cart=cart.filter(x=>x.id!==id);
- saveCart();
- await loadProducts();
-}
-(async function start(){
- try{
-  await openDatabase();
-  await loadProducts();
-  Object.keys(defaultPrices).forEach(k=>document.getElementById(k).value=defaultPrices[k]);
- }catch(e){
-  console.error(e);
-  alert("Database could not open. Please use a modern browser.");
- }
-})();
+
+openDatabase();
 </script>
 </body>
 </html>
+
+ 
